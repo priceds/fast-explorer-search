@@ -158,9 +158,9 @@ cargo test --release --locked --manifest-path engine\Cargo.toml -- --include-ign
 
 ## 🚀 Powered by [`rocketgrep`](https://github.com/priceds/rocketgrep)
 
-Fast Search's typo-tolerant (1-edit approximate) filename matching is powered by **[`rocketgrep`](https://github.com/priceds/rocketgrep)** ([crates.io](https://crates.io/crates/rocketgrep)) — an open-source Rust search library also built by the author of this project.
+Fast Search's typo-tolerant (1-edit) filename matching runs on **[`rocketgrep`](https://github.com/priceds/rocketgrep)** ([crates.io](https://crates.io/crates/rocketgrep)), a Rust search library I wrote for fast literal, regex, and approximate matching (`rocketgrep::PatternMatcher`).
 
-If you're building a Rust CLI, editor integration, or search tool and want fast **literal, regex, and approximate/fuzzy matching** via a clean library API (`rocketgrep::PatternMatcher`), check out the repo, give it a ⭐ if it helps you, or try it out:
+If you're building a Rust CLI or search tool and want to try it:
 
 ```toml
 [dependencies]
@@ -179,6 +179,7 @@ Feedback from real-world Windows 11 setups is the single most valuable thing you
   - Persistent encrypted/per-user index snapshot for instant cold start
   - Screen reader & keyboard accessibility polish
   - Reproducible builds and code signing
+- **Contributing with a coding agent or by hand** — Read [`AGENTS.md`](AGENTS.md) first for architecture invariants, the stdin/stdout IPC contract, COM safety rules, and build/test commands.
 - **Before opening a PR:**
   - Confirm `.\build.ps1` succeeds cleanly.
   - Confirm `cargo test --release --locked --manifest-path engine\Cargo.toml` passes.
