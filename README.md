@@ -7,7 +7,7 @@
   Rust-powered. Zero admin rights. Zero system file patches.</p>
 
   <p>
-    <img src="https://img.shields.io/badge/Windows-11%20x64-0078D4?logo=windows&logoColor=white" alt="Windows 11 x64" />
+    <img src="https://img.shields.io/badge/Windows-11%20x64-0078D4" alt="Windows 11 x64" />
     <img src="https://img.shields.io/badge/version-0.1.0-2EA44F" alt="Version 0.1.0" />
     <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" />
     <img src="https://img.shields.io/badge/Rust%20%2B%20.NET%2010-native-orange" alt="Rust and .NET 10" />
@@ -15,7 +15,7 @@
 
   <p>
     <a href="https://github.com/priceds/fast-explorer-search/releases/latest/download/FastSearch-0.1.0-win-x64-setup.exe">
-      <img src="https://img.shields.io/badge/Download%20for%20Windows%2011%20(x64)-FastSearch%20v0.1.0%20%C2%B7%2054%20MiB-006CAD?style=for-the-badge&logo=windows11&logoColor=white" alt="Download Fast Search v0.1.0 for Windows 11 x64" />
+      <img src="https://img.shields.io/badge/Download%20for%20Windows%2011%20(x64)-FastSearch%20v0.1.0%20%C2%B7%2054%20MiB-006CAD?style=for-the-badge" alt="Download Fast Search v0.1.0 for Windows 11 x64" />
     </a>
   </p>
 
@@ -92,7 +92,7 @@ Fast Search is split into two small, sandbox-friendly per-user processes communi
    - Enumerates local drives on first query, prioritizing the active folder so scoped searches return immediately while remaining drives scan in parallel.
    - Maintains an in-RAM folder map updated via `notify` (OS filesystem change notifications). Content writes are dropped before queuing; drives without notifications fall back to a 5-minute rescan.
    - Parallelizes top-100 ranked matching across folders with `rayon`. Cancels obsolete queries immediately on new input via an atomic generation counter.
-   - Supports multi-word substring matching, `*`/`?` glob wildcards, `ext:` filters, and 1-edit ASCII fuzzy matching using a half-split `memchr::memmem` prefilter verified by `rocketgrep::PatternMatcher`.
+   - Supports multi-word substring matching, `*`/`?` glob wildcards, `ext:` filters, and 1-edit ASCII fuzzy matching using a half-split `memchr::memmem` prefilter verified by [`rocketgrep::PatternMatcher`](https://github.com/priceds/rocketgrep).
 2. **`FastSearch.exe` (.NET 10 WinForms/COM companion)** — [`desktop/`](desktop/)
    - Observes the foreground Explorer window (`CabinetWClass`) and active Windows 11 tab via `Shell.Application` + `IServiceProvider` / `IOleWindow` + UI Automation.
    - When Explorer navigates to a supported `Search Results in ...` location, dispatches the query to `fast-index.exe`. Once matches arrive, navigates that tab to the standard Windows Shell Results Folder and populates real items through `IResultsFolder::AddItem`.
@@ -155,6 +155,17 @@ cargo test --release --locked --manifest-path engine\Cargo.toml -- --include-ign
 ```
 
 </details>
+
+## 🚀 Powered by [`rocketgrep`](https://github.com/priceds/rocketgrep)
+
+Fast Search's typo-tolerant (1-edit approximate) filename matching is powered by **[`rocketgrep`](https://github.com/priceds/rocketgrep)** ([crates.io](https://crates.io/crates/rocketgrep)) — an open-source Rust search library also built by the author of this project.
+
+If you're building a Rust CLI, editor integration, or search tool and want fast **literal, regex, and approximate/fuzzy matching** via a clean library API (`rocketgrep::PatternMatcher`), check out the repo, give it a ⭐ if it helps you, or try it out:
+
+```toml
+[dependencies]
+rocketgrep = "0.1"
+```
 
 ## 🤝 Contribute, Test & Feedback
 
