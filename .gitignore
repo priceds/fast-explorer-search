@@ -1,0 +1,25 @@
+﻿# Local experiments, machine-specific probes and planning notes
+/local/
+/target/
+/dist/
+**/target/
+**/bin/
+**/obj/
+**/tests/
+**/*test*.ps1
+/benchmark.ps1
+/probe.ps1
+*PLAN*.md
+*plan*.md
+*.zip
+*.exe
+*.pdb
+*.log
+.vs/
+.vscode/
+.idea/
+*.user
+.env*
+*.pfx
+*.key
+*.pem
